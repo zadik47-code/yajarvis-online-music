@@ -1,0 +1,62 @@
+{
+  "id": "online-music",
+  "name": "Онлайн-музыка",
+  "version": "1.0.0",
+  "description": "Музыка из интернета без аккаунтов, токенов и подписок: 30-секундные превью Deezer, полные треки Jamendo (через каталог Openverse) и Internet Archive, плюс проверенные MP3-потоки радио. Поиск идёт по источнику по очереди — если один не ответил, плагин пробует следующий. Работает с карточкой музыки, голосовыми командами и как набор инструментов для ИИ.",
+  "author": "zadik47-code",
+  "homepage": "https://github.com/zadik47-code/yajarvis-online-music",
+  "kind": "lua",
+  "main": "main.lua",
+  "api": 1,
+  "min_core": "0.11.3",
+  "category": "media",
+  "icon": "music",
+  "provides": ["music"],
+  "permissions": ["network", "storage", "timers", "commands", "tools"],
+  "network_allow": [
+    "api.deezer.com",
+    "cdnt-preview.dzcdn.net",
+    "cdn-images.dzcdn.net",
+    "api.openverse.org",
+    "prod-1.storage.jamendo.com",
+    "archive.org",
+    "*.archive.org",
+    "stream.radioparadise.com",
+    "icecast.anon.fm",
+    "onair.armisa.it",
+    "stream-eurodance90.fr",
+    "mangoradio.stream.laut.fm",
+    "liveradio.swr.de",
+    "dispatcher.rndfnk.com",
+    "*.rndfnk.com"
+  ],
+  "settings": [
+    {
+      "key": "source",
+      "label": "Источник музыки",
+      "type": "select",
+      "options": ["auto", "deezer", "jamendo", "archive"],
+      "default": "auto",
+      "hint": "auto — по очереди: Deezer (30-секундные превью), Jamendo (полные треки), Internet Archive (полные треки). deezer — только превью, jamendo — только Jamendo, archive — только Internet Archive."
+    },
+    {
+      "key": "radio",
+      "label": "Радио вместо тишины",
+      "type": "bool",
+      "default": true,
+      "hint": "Если нужного трека нет ни в одном каталоге, включить MP3-поток радио из белого списка плагина."
+    },
+    {
+      "key": "save",
+      "label": "Запоминать историю и лайки",
+      "type": "bool",
+      "default": true,
+      "hint": "Хранить в плагине историю прослушиваний и отмеченные треки, чтобы они не пропадали после перезапуска Ядра."
+    }
+  ],
+  "actions": [
+    { "id": "check", "label": "Проверить источники" },
+    { "id": "random", "label": "Включить музыку" },
+    { "id": "radio", "label": "Включить радио" }
+  ]
+}
